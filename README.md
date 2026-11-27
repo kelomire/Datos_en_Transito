@@ -27,10 +27,10 @@ Si ya existe una base con datos, no ejecutes el DDL a ciegas: los inserts de eje
 
 ## Restaurar el backup
 
-La restauración es una alternativa a crear las tablas con el DDL; no ejecutes ambos flujos uno después del otro. `backup/datos-en-transito.sql` contiene tablas y datos, elimina tablas existentes antes de recrearlas y también incluye procedimientos almacenados. Usalo solamente en una base local descartable cuyo contenido se pueda reemplazar:
+La restauración es una alternativa a crear las tablas con el DDL; no ejecutes ambos flujos uno después del otro. `backup/datos-transito.sql` contiene tablas y datos, elimina tablas existentes antes de recrearlas y también incluye procedimientos almacenados. Usalo solamente en una base local descartable cuyo contenido se pueda reemplazar:
 
 ```bash
-mysql -u root -p < backup/datos-en-transito.sql
+mysql -u root -p < backup/datos-transito.sql
 ```
 
 El dump define sus procedimientos con el usuario `5to_agbd` como `DEFINER`. En MySQL donde esa cuenta no exista o la cuenta importadora no tenga privilegios para establecer ese definidor, la importación puede fallar en esa sección; para ese entorno, importá una copia del dump con los `DEFINER` adaptados a una cuenta local autorizada. Los procedimientos no son necesarios para la API. Nunca restaures este archivo sobre una base que quieras conservar.

@@ -42,7 +42,7 @@ La base de datos de este entorno ya tenía las cuatro tablas (`dispositivos`, `p
 Los scripts de inicialización no son para ejecutarlos indiscriminadamente sobre una base existente:
 
 - `scripts/01_crear_tablas.sql` crea las tablas si faltan **y agrega datos de ejemplo**. Volver a ejecutarlo duplica esos datos.
-- `backup/datos-en-transito.sql` crea tablas sin `IF NOT EXISTS`; solo debe restaurarse en una base vacía, porque falla si ya están creadas.
+- `backup/datos-transito.sql` crea tablas sin `IF NOT EXISTS`; solo debe restaurarse en una base vacía, porque falla si ya están creadas.
 - `scripts/02_procedimientos_almacenados.sql` crea procedimientos almacenados auxiliares.
 - `scripts/03_crear_usuarios.sql` crea usuarios. Requiere una cuenta con permisos administrativos y contiene contraseñas de ejemplo en texto plano; revisarlas y cambiarlas antes de usarlo, nunca reutilizarlas en producción.
 
@@ -55,7 +55,7 @@ mysql -u 5to_agbd -p < scripts/01_crear_tablas.sql
 Para restaurar el backup en una base nueva/vacía (no sobre las tablas existentes):
 
 ```bash
-mysql -u 5to_agbd -p < backup/datos-en-transito.sql
+mysql -u 5to_agbd -p < backup/datos-transito.sql
 ```
 
 Para instalar los procedimientos, si se necesitan:
@@ -216,7 +216,7 @@ También se verificó en Swagger que `GET /api/dispositivos` devolvió `200` con
 El backup del repositorio contiene DDL e inserciones y **no es idempotente** (no está preparado para recrear las tablas existentes). Para conservar datos o restaurar en una base que ya tiene tablas, primero hacer una copia de resguardo y planificar el destino; no ejecutar el backup directamente. Para una restauración de demostración en una base nueva/vacía, usar desde Bash:
 
 ```bash
-mysql -u 5to_agbd -p < backup/datos-en-transito.sql
+mysql -u 5to_agbd -p < backup/datos-transito.sql
 ```
 
 Luego ingresar a MySQL y comprobar con `USE datos_transito; SHOW TABLES;` y consultas `SELECT`. La restauración requiere permisos para crear base y tablas. Si no se tienen, solicitar al administrador una base vacía o que ejecute la restauración. Evitar cargar el mismo backup varias veces: las inserciones duplicarían datos y los IDs de ejemplo podrían dejar de coincidir.
